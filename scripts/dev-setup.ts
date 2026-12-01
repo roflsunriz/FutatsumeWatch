@@ -4,18 +4,21 @@
 // 取得物は Git 管理外（.gitignore 参照）。再実行時は .meta.json が一致すれば何もしない。
 
 import { createHash } from 'node:crypto';
+import { mkdir, unlink } from 'node:fs/promises';
+import { resolve } from 'node:path';
 
 const TM_UPDATE_URL =
   'https://clients2.google.com/service/update2/crx?response=redirect&prodversion=153.0&acceptformat=crx2,crx3&x=id%3Ddhdgffkkebhmkfjojejmpbldmpobfkfo%26installsource%3Dondemand%26uc';
-const EXT_DIR = `${import.meta.dir}/../dev-extensions/tampermonkey`;
-const META_PATH = `${import.meta.dir}/../dev-extensions/.meta.json`;
+const EXT_DIR = resolve(import.meta.dir, '../dev-extensions/tampermonkey');
+const META_PATH = resolve(import.meta.dir, '../dev-extensions/.meta.json');
 // Google Chrome ブランドでは --load-extension が無視されるため、
 // 自動化用の公式バイナリ（Chrome for Testing、同版 153.0.8010.52）を使う。
 // https://googlechromelabs.github.io/chrome-for-testing/
 const CFT_VERSION = '153.0.8010.52';
 const CFT_URL = `https://storage.googleapis.com/chrome-for-testing-public/${CFT_VERSION}/win64/chrome-win64.zip`;
-const CFT_DIR = `${import.meta.dir}/../dev-assets/chrome-win64`;
-const CFT_META_PATH = `${import.meta.dir}/../dev-assets/.meta.json`;
+const DEV_ASSETS_DIR = resolve(import.meta.dir, '../dev-assets');
+const CFT_DIR = resolve(DEV_ASSETS_DIR, 'chrome-win64');
+const CFT_META_PATH = resolve(DEV_ASSETS_DIR, '.meta.json');
 
 interface Meta {
   source: string;
@@ -52,25 +55,18 @@ async function setupExtension(): Promise<void> {
       return;
     }
   }
-  const tmpZip = `${import.meta.dir}/../dev-extensions/.tm.zip`;
+  const tmpZip = resolve(import.meta.dir, '../dev-extensions/.tm.zip');
+  await mkdir(EXT_DIR, { recursive: true });
   await Bun.write(tmpZip, zipData);
-  const proc = Bun.spawnSync([
-    'powershell',
-    '-NoProfile',
-    '-Command',
-    `Expand-Archive -LiteralPath '${tmpZip}' -DestinationPath '${EXT_DIR}' -Force`,
-  ]);
-  if (proc.exitCode !== 0) {
+  const proc = Bun.spawnSync(['tar', '-xf', tmpZip, '-C', EXT_DIR]);
+  if (proc.exitCode !== 0 || !(await Bun.file(`${EXT_DIR}/manifest.json`).exists())) {
     throw new Error(`展開に失敗しました: ${proc.stderr.toString().slice(0, 500)}`);
   }
   await Bun.write(
     META_PATH,
     `${JSON.stringify({ source: TM_UPDATE_URL, sha256, bytes: zipData.length, extractedAt: new Date().toISOString() } satisfies Meta, null, 2)}\n`
   );
-  const rmProc = Bun.spawnSync(['powershell', '-NoProfile', '-Command', `Remove-Item -LiteralPath '${tmpZip}' -Force`]);
-  if (rmProc.exitCode !== 0) {
-    throw new Error(`一時ファイルの削除に失敗しました: ${rmProc.stderr.toString().slice(0, 200)}`);
-  }
+  await unlink(tmpZip);
   console.log(`展開しました: ${EXT_DIR} (sha256 ${sha256.slice(0, 16)}…, ${zipData.length} bytes)`);
 }
 
@@ -93,22 +89,18 @@ async function setupChromeForTesting(): Promise<void> {
     throw new Error('ZIP を確認できませんでした');
   }
   const sha256 = createHash('sha256').update(buf).digest('hex');
-  const tmpZip = `${import.meta.dir}/../dev-assets/.cft.zip`;
+  const tmpZip = resolve(DEV_ASSETS_DIR, '.cft.zip');
+  await mkdir(DEV_ASSETS_DIR, { recursive: true });
   await Bun.write(tmpZip, buf);
-  const proc = Bun.spawnSync([
-    'powershell',
-    '-NoProfile',
-    '-Command',
-    `Expand-Archive -LiteralPath '${tmpZip}' -DestinationPath '${import.meta.dir}/../dev-assets' -Force`,
-  ]);
-  if (proc.exitCode !== 0) {
+  const proc = Bun.spawnSync(['tar', '-xf', tmpZip, '-C', DEV_ASSETS_DIR]);
+  if (proc.exitCode !== 0 || !(await Bun.file(`${CFT_DIR}/chrome.exe`).exists())) {
     throw new Error(`展開に失敗しました: ${proc.stderr.toString().slice(0, 500)}`);
   }
   await Bun.write(
     CFT_META_PATH,
     `${JSON.stringify({ source: CFT_URL, version: CFT_VERSION, sha256, bytes: buf.length, extractedAt: new Date().toISOString() }, null, 2)}\n`
   );
-  Bun.spawnSync(['powershell', '-NoProfile', '-Command', `Remove-Item -LiteralPath '${tmpZip}' -Force`]);
+  await unlink(tmpZip);
   console.log(`展開しました: ${CFT_DIR} (sha256 ${sha256.slice(0, 16)}…, ${buf.length} bytes)`);
 }
 
