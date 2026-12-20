@@ -8,6 +8,10 @@ Keep a Changelog形式。日付はYYYY-MM-DD。
 
 - TypeScriptを7.1系、Bunを1.5.0へ更新し、ESLint／PrettierをBunネイティブlint／formatへ移行した。公式資産の整形スクリプトもBun formatterを使うようにした。
 
+### Fixed
+
+- OSの改行コードにかかわらずuserscript内蔵SVGアイコンを同じバイト列で生成し、配布物の再現性を保つようにした。
+
 ## [0.0.35] - 2026-11-10
 
 ### Fixed

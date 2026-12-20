@@ -1,6 +1,7 @@
 # 調査知見
 
 - 2026-12-20: TypeScript 7.1.2とBun 1.5.0へ移行し、ESLint／PrettierをBunネイティブlint／formatへ置換した。公式asset整形はBun formatterを実行する。native lint／format・型検査・455件Bun test・build・監査が成功した。
+- userscriptの`@icon`はSVGをbase64化して配布物へ埋め込むため、入力をLFへ正規化してから符号化する。WindowsのCRLF checkoutとLinux CIで同じ`dist`を生成でき、ビルド時の原本照合も同じ正規化を使う。
 - 2026-11-10の0.0.34再調査では、直接接続のFirefox＋Tampermonkey 5.5.0で再生でき、自動プロキシ経由で`fragLoadError`を再現した。PACがニコニコ通信をNicoCache_nlへ通し、HLSの実片を`https://nicocachenl.test/media/v1/playback-sessions/{session}/files/{audio|video}/{file}`へ書き換えていた。Domandホストだけの検証とiframe側のニコニコホスト検証の両方で拒否されるため、`nicocache-media.ts`の共通判定でこのHTTPS・標準ポート・メディアファイル経路だけを許可し、iframeではGET／HEADに限定する。管理APIや任意の`.test`ホストは許可しない。
 - Google相当の固定ページだけでも、実Tampermonkey・実PAC・実動画を組み合わせると今回の失敗を再現できる。直接接続や配布物の直接注入だけの成功で実利用条件を保証しない。実Googleページはアクセス制限が返る場合があるため、ページ自体の未検証と同originでの中継検証を分ける。
 - Firefox 159で拡張機能の確認画面を検証するには、専用ブラウザを[Mozillaのsystem access設定](https://firefox-source-docs.mozilla.org/remote/Security.html#system-access)に従って起動する。Windowsの`Start-Process`では起動するPowerShell内で`MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1`を設定する。Bun側の`process.env`だけでは有効化を確認できなかった。実利用プロファイルの変更は必要ない。

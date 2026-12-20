@@ -3,6 +3,8 @@ import monkey from 'vite-plugin-monkey';
 import { VERSION } from './src/app/version.ts';
 import { readFileSync } from 'node:fs';
 
+const iconSource = readFileSync(new URL('./src/app/icon.svg', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+
 export default defineConfig({
   define: { VER: JSON.stringify(VERSION), ENV: JSON.stringify('STABLE') },
   build: {
@@ -25,7 +27,7 @@ export default defineConfig({
         namespace: 'https://github.com/roflsunriz/FutatsumeWatch/',
         version: VERSION,
         author: 'roflsunriz',
-        icon: `data:image/svg+xml;base64,${Buffer.from(readFileSync(new URL('./src/app/icon.svg', import.meta.url))).toString('base64')}`,
+        icon: `data:image/svg+xml;base64,${Buffer.from(iconSource).toString('base64')}`,
         description:
           'ニコニコ動画の外付けプレイヤー。動画リンクや埋め込みの起動ボタンから再生。タグ編集、マイリスト／とりマイの追加・編集、コメント投稿、プレイリストに対応。0.0.35ではNicoCache_nlの映像中継にも対応し、Google検索からのfragLoadErrorを修正。独自アイコンと左サイドバーのインポート・エクスポートに対応。',
         match: [

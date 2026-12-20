@@ -2,7 +2,7 @@
 
 ## 2026-12-20：TypeScript 7.1・Bun 1.5への移行
 
-- Bun 1.5.0とTypeScript 7.1.2でnative lint／format、型検査、455件Bun test、userscript build、依存監査を実行して成功した。
+- Bun 1.5.0とTypeScript 7.1.2でnative lint／format、型検査、455件Bun test、userscript build、依存監査を実行して成功した。WindowsとLinuxで同じuserscript内蔵SVGを生成することも確認した。
 - headless browser suite、実サイトの読み取り・再生、Tampermonkey実導入、配布・公開は今回実施していない。
 
 ## 2026-11-10：0.0.35のGoogle検索・NicoCache_nl対応
