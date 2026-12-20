@@ -239,7 +239,6 @@ const { initialize, initializeExternal, initializeMessage, initializeLastSession
         player.open(watchId as string, { autoCloseFullScreen: false, query, eventType });
       } else if (command === 'messageResult') {
         if (bcast.hasPromise(params.sessionId as string)) {
-          // eslint-disable-next-line @typescript-eslint/no-unused-expressions
           params.status === 'ok'
             ? bcast.emitResolve(params.sessionId as string, params)
             : bcast.emitReject(params.sessionId as string, params);

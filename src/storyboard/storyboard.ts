@@ -3,7 +3,6 @@ import { Storyboard } from '../../packages/futatsume/src/storyboard/storyboard';
 import { StoryboardView } from '../../packages/futatsume/src/storyboard/storyboard-view';
 import { SeekBarThumbnail } from '../../packages/futatsume/src/storyboard/seek-bar-thumbnail';
 import { StoryboardWorker } from '../../packages/futatsume/src/storyboard/storyboard-worker';
-/* eslint-disable */
 // シークバーのサムネイル関連
 // 動ける間になんとか作り上げよう
 /*
@@ -15,7 +14,6 @@ import { StoryboardWorker } from '../../packages/futatsume/src/storyboard/storyb
 　　　　 ＼　　　　　／
 　　　　　 ∪∪￣∪∪
 */
-/* eslint-enable */
 
 //==BEGIN==
 //@require storyboard

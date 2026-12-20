@@ -227,7 +227,7 @@ class NicoScriptParser {
 
   static parseNicos(text: string): ParsedScript {
     text = text.trim();
-    const text1 = (text || '').split(/[ 　:：]+/)[0] ?? ''; // eslint-disable-line
+    const text1 = (text || '').split(/[ 　:：]+/)[0] ?? '';
     let params: unknown;
     let type: string;
     switch (text1) {
@@ -365,9 +365,7 @@ class NicoScriptParser {
 
   static parse逆(str: string): NicoScriptReverseParams {
     const tmp = NicoScriptParser.parseNicosParams(str);
-    /* eslint-disable */
     //＠逆　投コメ
-    /* eslint-enable */
     const target = (tmp[1] || '').trim();
     //＠置換キーワード置換後置換範囲投コメ一致条件
     return {
@@ -397,7 +395,7 @@ class NicoScriptParser {
 
   static parseジャンプマーカー(str: string): NicoScriptMarkerParams {
     const tmp = NicoScriptParser.parseNicosParams(str);
-    const name = (tmp[0] as string).split(/[:： 　]/)[1]; // eslint-disable-line
+    const name = (tmp[0] as string).split(/[:： 　]/)[1];
     return { name };
   }
 }
@@ -677,6 +675,4 @@ class NicoScripter extends Emitter {
 //===END===
 
 export { NicoScripter, NicoScriptParser };
-/* eslint-disable */
 //＠置換　U　「( ˘ω˘)ｽﾔｧ」 全
-/* eslint-enable */

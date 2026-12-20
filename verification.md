@@ -1,5 +1,10 @@
 # 検証記録
 
+## 2026-12-20：TypeScript 7.1・Bun 1.5への移行
+
+- Bun 1.5.0とTypeScript 7.1.2でnative lint／format、型検査、455件Bun test、userscript build、依存監査を実行して成功した。
+- headless browser suite、実サイトの読み取り・再生、Tampermonkey実導入、配布・公開は今回実施していない。
+
 ## 2026-11-10：0.0.35のGoogle検索・NicoCache_nl対応
 
 - 利用者から0.0.34・Firefox・Tampermonkeyで、Google検索だけが`1002 / fragLoadError`となり、視聴ページ・ニコニコ内検索・大百科は再生できると報告された。本調査に必要な再生・採取・再試行について一括承認を受け、以降は必要な比較を継続した。

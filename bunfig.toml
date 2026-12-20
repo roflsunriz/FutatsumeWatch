@@ -1,0 +1,29 @@
+[lint]
+typeAware = true
+ignorePatterns = ["node_modules/", "dist/", "lib/", "subagents/", "dev-extensions/", "dev-assets/"]
+
+[lint.globals]
+jQuery = "readonly"
+"$" = "readonly"
+_ = "readonly"
+WatchApp = "readonly"
+WatchJsApi = "readonly"
+unsafeWindow = "readonly"
+GM_setValue = "readonly"
+GM_getValue = "readonly"
+GM_xmlhttpRequest = "readonly"
+PRODUCT = "readonly"
+TOKEN = "readonly"
+SharedArrayBuffer = "readonly"
+Atomics = "readonly"
+CSSUnitValue = "readonly"
+CSSImageValue = "readonly"
+CSSStyleValue = "readonly"
+CSSKeywordValue = "readonly"
+
+[lint.rules]
+"unicorn/filename-case" = ["error", { case = "kebabCase", multipleFileExtensions = true }]
+"@typescript-eslint/no-explicit-any" = "error"
+"@typescript-eslint/no-unused-vars" = "error"
+"@typescript-eslint/consistent-type-imports" = "error"
+"@typescript-eslint/consistent-type-exports" = "error"
