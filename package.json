@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "comment-overlay": "4.1.6",
-    "hls.js": "1.7.4",
+    "hls.js": "1.7.5",
     "jquery": "4.0.0",
     "lit": "3.3.3",
     "lodash": "^4.17.5"
